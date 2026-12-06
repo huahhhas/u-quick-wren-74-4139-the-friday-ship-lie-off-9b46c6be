@@ -3,6 +3,7 @@
 
 Python 3 stdlib only. Deterministic, no network, no secrets, reads nothing
 outside the repo. ENTRY_OUTPUT overrides the output path for local testing.
+The line must pass the gate: 1 to 140 characters, one line.
 """
 
 import os
@@ -14,6 +15,7 @@ LINE = (
 
 
 def main() -> None:
+    assert 1 <= len(LINE) <= 140, "entry line must be 1-140 chars"
     path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(path)
     if parent:
